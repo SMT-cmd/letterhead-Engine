@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {parseSlot,extractFields,makeBlocks,positionOptions} from './logic.js';
+import {parseSlot,extractFields,makeBlocks,positionOptions,normalizeImportedText} from './logic.js';
 const text='Subject: Example\nReference: TEST-1\nDate: 1 January 2026\nThe director Jane Doe is authorized.\n[SIGNATURE: Jane Doe | Director]\n[SIGNATURE: Other Person | Director]';
 const sign={id:'1',name:'Jane Doe',role:'Director',src:'data:image/png;base64,test',position:'slot:4'};
 assert.equal(parseSlot('Normal sentence'),null);
@@ -14,3 +14,6 @@ assert.equal(makeBlocks(text,[{...sign,position:'end'}]).at(-1).src,sign.src);
 assert.ok(positionOptions(text,'Jane Doe').some(x=>x.value==='slot:4'));
 assert.ok(!positionOptions(text,'Jane Doe').some(x=>x.value==='slot:5'));
 console.log('11 document-model checks passed');
+
+assert.equal(normalizeImportedText('[SIGNATURE: Jane\nDoe | Director]'),'[SIGNATURE: Jane Doe | Director]');
+assert.equal(makeBlocks(text,[])[4].position,'slot:4');
