@@ -1,0 +1,7 @@
+# Skillforge Document Studio (React/Vite)
+
+Staged replacement for the existing HTML letterhead engine. The legacy root remains unchanged. Uses the exact Skillforge website logo copied by blob identity. All document processing takes place in the browser; files and signatures are not deliberately sent to a backend or saved. OCR downloads engine/language assets; review those dependencies and network behavior before handling sensitive records. Imported content is plain text, not a faithful recreation of source tables, images or complex layout. Review the output, including any metadata that appears twice, before exporting. PDF uses the browser print dialog. Word export uses the same document model in a simpler branded format. Signature placement is explicit and requires per-document authorization. Does not infer corporate approval. No automatic secretary, no historical signature extraction.
+
+Commands: npm install; npm test; npm run build; npm run preview. Vercel root: studio, framework Vite, output dist, Node 22. Hosting must be commercially eligible. No server, database or paid AI APIs required. Do not store real KYC documents or signatures in GitHub.
+
+Verification: 11 model assertions executed against the exact functions used in src/logic.js. Full dependency installation, build, interactive browser, import/export and multipage print tests still pending. Do not replace legacy until those checks pass. Vercel connections all reported Hobby; no deployment or paid subscription was created. Local npm DNS failed.
