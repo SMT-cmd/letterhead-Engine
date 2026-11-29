@@ -19,7 +19,7 @@ export function prepareImport(text){
  const companyPart=s=>/^and company (?:ltd|limited)$/.test(norm(s));
  const registration=s=>/^rc\s*:\s*9284189(?:\s*\|\s*private company limited by shares)?$/.test(norm(s));
  const address=s=>/^(?:registered office:\s*)?18,\s*fiyinfoluwa crescent,\s*mowe,\s*ogun state,\s*nigeria$/.test(norm(s));
- const contact=s=>/^info@skillforgedigitalcomng\s*[·|]\s*(?:www\.)?skillforgedigitalcomng$/.test(norm(s));
+ const contact=s=>/^info@skillforgedigitalcomng\s*[·|]\s*(?:www)?skillforgedigitalcomng$/.test(norm(s));
  const nonblank=lines.map((s,i)=>({s,i})).filter(v=>v.s.trim());
  const remove=(i,reason)=>{if(keep[i]){keep[i]=false;removed.push({text:lines[i].trim(),reason});}};
  // Strip only a confirmed, matching company header at the start, never body references.
