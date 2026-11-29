@@ -864,6 +864,19 @@
             opacity: 0.4;
         }
 
+        .placement-dialog{margin:auto;width:min(92vw,540px);max-height:88dvh;overflow:auto;background:#0a192f;color:white;border:1px solid #c9a227;border-radius:14px;padding:20px;font:14px Inter,sans-serif;}
+        .placement-dialog::backdrop{background:rgba(2,12,27,.85);}
+        .placement-dialog h2{font-size:20px;color:#d4af37;margin-bottom:10px;}
+        .placement-dialog p,.placement-dialog details{margin:10px 0;}
+        .placement-dialog img{max-width:100%;max-height:100px;object-fit:contain;background:white;border-radius:6px;margin:12px 0;}
+        .placement-dialog pre{white-space:pre-wrap;max-height:200px;overflow:auto;padding:10px;background:#020c1b;font:13px Inter,sans-serif;}
+        .placement-dialog select{display:block;width:100%;margin:8px 0 14px;padding:10px;background:#020c1b;color:white;border:1px solid #c9a227;border-radius:6px;}
+        .placement-consent{display:flex;gap:8px;align-items:flex-start;line-height:1.5;}
+        .placement-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+        .placement-actions button{min-height:44px;border-radius:7px;border:1px solid #c9a227;padding:10px 14px;background:#c9a227;color:#020c1b;font-weight:700;}
+        .placement-actions button:disabled{opacity:.4;cursor:not-allowed;}
+        .placement-actions button:first-child{background:transparent;color:white;}
+        .signature-blank{margin:12px 0 0;color:#0a192f;}
         .signature-wrap {
             margin-top: 40px;
             display: flex;
@@ -1205,8 +1218,8 @@
 
         <div id="file-tab" class="tab-content active">
             <div class="menu-group">
-                <label for="docxFile">Select .docx / .pdf / .png / .jpg</label>
-                <input id="docxFile" type="file" accept=".docx, .pdf, image/*, .html" class="menu-input" />
+                <label for="docxFile">Select a letter (.docx / .pdf / .txt / image / .html)</label>
+                <input id="docxFile" type="file" accept=".docx, .pdf, .txt, image/*, .html" class="menu-input" />
             </div>
             <div class="menu-group">
                 <label for="subjectInput">Subject Override</label>
@@ -1235,6 +1248,8 @@
         </div>
 
         <div id="signatures-tab" class="tab-content">
+            <p style="font-size:12px;line-height:1.5;color:#cbd5e0">Upload an image authorized for this document. Processing asks you where to place each signature; nothing is signed automatically. To create an unsigned line, type [SIGNATURE: Full Name | Director] in the letter.</p>
+            <button type="button" id="directorPreset" class="btn secondary">Use my director details</button>
             <div style="font-size: 10px; color: var(--gold-bright); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">Manage up to 4 Signatures</div>
             
             <div id="multi-signature-container" style="display: grid; gap: 15px;">
@@ -1375,7 +1390,7 @@
                 <ul>
                     <li><strong>Reference Number:</strong> Enter your official document reference (e.g., SFD/001/2026).</li>
                     <li><strong>Issue Date:</strong> Select the date to appear on the letterhead.</li>
-                    <li><strong>Signature:</strong> Upload a photo or scan of your signature to place it at the end of the document.</li>
+                    <li><strong>Signature:</strong> Upload an authorized signature, review the letter and explicitly select its position.</li>
                 </ul>
             </div>
 
@@ -1400,7 +1415,7 @@
         <!-- PAGE 1 -->
         <div class="page-label">Page 1</div>
         <div class="a4-page" id="page-1">
-            <div class="watermark-logo"><img src="https://i.postimg.cc/V679trv5/27f290a1_8b1f_4bbd_bacc_5b114d75533f_Edited.png" alt=""></div>
+            <div class="watermark-logo"><img src="./assets/brand-logo.jpg" alt=""></div>
             <div class="watermark-text">SKILLFORGE</div>
 
             <!-- Full Header -->
@@ -1414,7 +1429,7 @@
                         <div class="logo-big-outer">
                             <div class="logo-big-inner">
                                 <div class="shine"></div>
-                                <img src="https://i.postimg.cc/V679trv5/27f290a1_8b1f_4bbd_bacc_5b114d75533f_Edited.png" alt="Skillforge">
+                                <img src="./assets/brand-logo.jpg" alt="Skillforge">
                             </div>
                         </div>
                     </div>
@@ -1493,7 +1508,7 @@
                         <div class="qr-box dynamic-qrcode">
                             <!-- Generated QR code will appear here -->
                         </div>
-                        <div class="qr-label">Scan to Verify</div>
+                        <div class="qr-label">Company Website</div>
                     </div>
                 </div>
                 <div class="footer-gold"></div>
@@ -1503,7 +1518,7 @@
         <!-- PAGE 2 -->
         <div class="page-label">Page 2 (Continuation)</div>
         <div class="a4-page" id="page-2">
-            <div class="watermark-logo"><img src="https://i.postimg.cc/V679trv5/27f290a1_8b1f_4bbd_bacc_5b114d75533f_Edited.png" alt=""></div>
+            <div class="watermark-logo"><img src="./assets/brand-logo.jpg" alt=""></div>
             <div class="watermark-text">SKILLFORGE</div>
 
             <!-- Mini Header -->
@@ -1513,7 +1528,7 @@
                     <div class="brand-mini">
                         <div class="logo-mini">
                             <div class="logo-mini-inner">
-                                <img src="https://i.postimg.cc/V679trv5/27f290a1_8b1f_4bbd_bacc_5b114d75533f_Edited.png" alt="Skillforge">
+                                <img src="./assets/brand-logo.jpg" alt="Skillforge">
                             </div>
                         </div>
                         <div class="brand-mini-text">
@@ -1585,7 +1600,7 @@
                         <div class="qr-box dynamic-qrcode">
                             <!-- Generated QR code will appear here -->
                         </div>
-                        <div class="qr-label">Scan to Verify</div>
+                        <div class="qr-label">Company Website</div>
                     </div>
                 </div>
                 <div class="footer-gold"></div>
@@ -1616,9 +1631,17 @@
         ];
 
         let currentTab = 'file';
+        let sourceTab = 'file';
+        let approvedPreview = null;
         let currentDocumentSubject = 'Skillforge_Document';
         let lastDetectedSubject = '';
         let currentDocumentType = 'Official Document';
+        document.getElementById('directorPreset').addEventListener('click',()=>{
+            document.getElementById('sig-name-1').value='Alonge Oluwatimilehin Joseph';
+            document.getElementById('sig-title-1').value='Director';
+        });
+        docxFileInput.addEventListener('change',()=>{sourceTab='file';});
+        ['recipientInput','salutationInput','manualSubject','bodyInput'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{sourceTab='manual';}));
 
         function initDefaults() {
             const today = new Date();
@@ -1692,10 +1715,12 @@
         function createSignatureElement(imgSrc, name, title) {
             const wrap = document.createElement('div');
             wrap.className = 'signature-wrap';
+            wrap.dataset.signer = name || '';
+            wrap.dataset.role = title || '';
             
-            const img = document.createElement('img');
-            img.src = imgSrc;
-            img.className = 'signature-img';
+            const img = document.createElement(imgSrc ? 'img' : 'div');
+            if(imgSrc){img.src=imgSrc;img.alt='Signature of '+name;img.className='signature-img';}
+            else{img.textContent='____________________________';img.className='signature-blank';}
             
             const nameEl = document.createElement('div');
             nameEl.className = 'signature-name';
@@ -1714,6 +1739,48 @@
             return wrap;
         }
 
+
+        function escapeLetterText(text){return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+        async function signatureImage(file){
+            if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5000000)throw Error('Use a PNG, JPEG or WebP signature under 5 MB.');
+            const bitmap=await createImageBitmap(file);
+            try{const c=document.createElement('canvas'),scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));c.width=Math.max(1,Math.round(bitmap.width*scale));c.height=Math.max(1,Math.round(bitmap.height*scale));c.getContext('2d').drawImage(bitmap,0,0,c.width,c.height);return c.toDataURL('image/png');}finally{bitmap.close();}
+        }
+function parseSlot(text){const m=/^\[SIGNATURE:\s*([^|\]]+)\s*\|\s*([^\]]+)\]$/i.exec(text.trim());return m?{name:m[1].trim(),role:m[2].trim()}:null;}
+
+function norm(text){return text.toLowerCase().replace(/\s+/g,' ').trim();}
+
+function suggestions(lines,name){return lines.flatMap((line,index)=>{const slot=parseSlot(line);if(slot&&norm(slot.name)===norm(name))return [{index,position:'slot'}];if(!slot&&norm(line)===norm(name))return [{index,position:'before'}];if(!slot&&/^(yours faithfully|yours sincerely|sincerely|regards|yours truly)[,.\s]*$/i.test(line.trim()))return [{index,position:'after'}];return [];});}
+
+function plan(lines,choices){const out=[],used=new Set();for(const c of choices){if(!c)continue;if(c.position==='end')continue;if(!Number.isInteger(c.index)||c.index<0||c.index>=lines.length)throw Error('Invalid location');if(!['before','after','slot'].includes(c.position))throw Error('Invalid position');if(c.position==='slot'){const slot=parseSlot(lines[c.index]);if(!slot||norm(slot.name)!==norm(c.sig.name)||used.has(c.index))throw Error('Invalid signing line');used.add(c.index);}}
+lines.forEach((line,index)=>{const cs=choices.filter(c=>c&&c.index===index);const slot=parseSlot(line);cs.filter(c=>c.position==='before').forEach(c=>out.push({sig:c.sig}));if(slot){const selected=cs.find(c=>c.position==='slot');out.push({sig:{src:selected?.sig.src||null,name:slot.name,title:slot.role}});}else out.push({index});cs.filter(c=>c.position==='after').forEach(c=>out.push({sig:c.sig}));});choices.filter(c=>c?.position==='end').forEach(c=>out.push({sig:c.sig}));return out;}
+        function chooseSignature(lines,sig,occupied){
+            return new Promise(resolve=>{
+                const d=document.createElement('dialog');d.className='placement-dialog';d.setAttribute('aria-label','Signature placement');
+                const h=document.createElement('h2');h.textContent='Place signature '+sig.slot;
+                const person=document.createElement('p');person.textContent=sig.name+(sig.title?' · '+sig.title:'');
+                const img=document.createElement('img');img.src=sig.src;img.alt='Signature preview';
+                const review=document.createElement('details'),summary=document.createElement('summary'),pre=document.createElement('pre');
+                summary.textContent='Review extracted letter';pre.textContent=lines.join('\n\n');review.append(summary,pre);
+                const label=document.createElement('label');label.textContent='Choose a position';
+                const select=document.createElement('select');label.append(select);
+                const opts=[];function add(text,choice){const o=document.createElement('option');o.textContent=text;o.value=String(opts.length);opts.push(choice);select.append(o);}
+                add('Leave unsigned',null);
+                const proposed=suggestions(lines,sig.name);
+                proposed.forEach(c=>{if(c.position==='slot'&&occupied.has(c.index))return;add('Suggested: '+c.position+' — '+lines[c.index].slice(0,125),c);});
+                add('At the end of the letter',{position:'end'});
+                lines.forEach((line,index)=>{if(!line.trim()||parseSlot(line))return;['before','after'].forEach(position=>{if(!proposed.some(c=>c.index===index&&c.position===position))add(position+' paragraph '+(index+1)+': '+line.slice(0,100),{index,position});});});
+                const consentLabel=document.createElement('label');consentLabel.className='placement-consent';const consent=document.createElement('input');consent.type='checkbox';consentLabel.append(consent,document.createTextNode(' I reviewed this letter and am authorized to apply this signature to this exact document.'));
+                const actions=document.createElement('div');actions.className='placement-actions';
+                const cancel=document.createElement('button'),apply=document.createElement('button');cancel.type=apply.type='button';cancel.textContent='Leave unsigned';apply.textContent='Apply signature';apply.disabled=true;
+                const refresh=()=>{apply.disabled=!consent.checked||!opts[Number(select.value)];};
+                const finish=choice=>{d.close();d.remove();resolve(choice);};
+                select.addEventListener('change',refresh);consent.addEventListener('change',refresh);
+                cancel.addEventListener('click',()=>finish(null));d.addEventListener('cancel',e=>{e.preventDefault();finish(null);});
+                apply.addEventListener('click',()=>{const c=opts[Number(select.value)];if(c&&consent.checked)finish({...c,sig});});
+                actions.append(cancel,apply);d.append(h,person,img,review,label,consentLabel,actions);document.body.append(d);d.showModal();select.focus();
+            });
+        }
         // Draft Persistence
         function saveDraft() {
             const draft = {
@@ -1723,7 +1790,7 @@
                 body: document.getElementById('bodyInput').value,
                 ref: document.getElementById('refInput').value,
                 date: document.getElementById('dateInput').value,
-                tab: currentTab,
+                tab: sourceTab,
                 sigs: []
             };
 
@@ -1827,6 +1894,7 @@
 
         function switchTab(tab) {
             currentTab = tab;
+            if (tab === 'file' || tab === 'manual') sourceTab = tab;
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
             
@@ -1877,8 +1945,9 @@
             return t === t.toUpperCase();
         }
 
-        function resetDocument() {
-            localStorage.removeItem('skillforge_draft');
+        function resetDocument(clearInputs = true) {
+            approvedPreview = null;
+            if (clearInputs) localStorage.removeItem('skillforge_draft');
             const wrapper = document.querySelector('.pages-wrapper');
             const allPages = Array.from(wrapper.querySelectorAll('.a4-page'));
             const allLabels = Array.from(wrapper.querySelectorAll('.page-label'));
@@ -1889,6 +1958,9 @@
             document.querySelector('#page-1 .content-zone').innerHTML = '<div class="margin-line"></div>';
             document.querySelector('#page-2 .content-zone-mini').innerHTML = '<div class="margin-line"></div>';
             
+            if (!clearInputs) return;
+            docxFileInput.value = '';
+            sigFiles.forEach(file => { file.value = ''; });
             // Clear manual inputs
             ['recipientInput', 'salutationInput', 'manualSubject', 'bodyInput', 'refInput', 'dateInput', 'subjectInput'].forEach(id => {
                 const el = document.getElementById(id);
@@ -2319,7 +2391,7 @@
                     if (ref) refInput.value = ref;
                 }
 
-                resetDocument();
+                resetDocument(false);
                 document.getElementById('ref-number').textContent = ref || 'SFD/____/2026';
                 document.getElementById('issue-date').textContent = getMenuDate();
 
@@ -2355,14 +2427,19 @@
                     });
                 }
 
-                if (currentTab === 'file') {
+                if (sourceTab === 'file') {
                     const file = docxFileInput.files[0];
                     if (!file) throw new Error('Please select a file.');
                     
                     const fileName = file.name.toLowerCase();
                     const arrayBuffer = await file.arrayBuffer();
 
-                    if (fileName.endsWith('.html')) {
+                    if(fileName.endsWith('.txt')){
+                        const plain=await file.text();
+                        runSmartAnalysis(plain);
+                        if(subjectOverride)finalElements.push(createSubjectLine(subjectOverride));
+                        plain.split(/\r?\n/).filter(line=>line.trim()).forEach(line=>finalElements.push(createStyledElement(escapeLetterText(line))));
+                    } else if (fileName.endsWith('.html')) {
                         showLoading('Parsing HTML...');
                         const text = await file.text();
                         runSmartAnalysis(text);
@@ -2401,7 +2478,7 @@
                         if (subjectOverride) {
                             finalElements.push(createSubjectLine(subjectOverride));
                         }
-                        paragraphs.forEach(p => finalElements.push(createStyledElement(p)));
+                        paragraphs.forEach(p => finalElements.push(createStyledElement(escapeLetterText(p))));
                     } else if (fileName.endsWith('.png') || fileName.endsWith('.jpg') || fileName.endsWith('.jpeg')) {
                         showLoading('Running OCR...');
                         const text = await parseImageToText(file);
@@ -2420,7 +2497,7 @@
                                 lastDetectedSubject = line;
                                 foundSubject = true;
                             } else {
-                                finalElements.push(createStyledElement(line));
+                                finalElements.push(createStyledElement(escapeLetterText(line)));
                             }
                         });
                         updateSubjectStatus(lastDetectedSubject, subjectOverride);
@@ -2500,158 +2577,41 @@
 
                     currentDocumentSubject = sub || 'Skillforge_Document';
 
-                    if (to) finalElements.push(createStyledElement('To: ' + to));
-                    if (dear) finalElements.push(createStyledElement(dear));
+                    if (to) finalElements.push(createStyledElement(escapeLetterText('To: ' + to)));
+                    if (dear) finalElements.push(createStyledElement(escapeLetterText(dear)));
                     if (sub) finalElements.push(createSubjectLine(sub));
                     
                     if (body) {
                         body.split('\n').filter(p => p.trim()).forEach(p => {
-                            finalElements.push(createStyledElement(p.trim()));
+                            finalElements.push(createStyledElement(escapeLetterText(p.trim())));
                         });
                     }
                 }
 
                 if (finalElements.length === 0) throw new Error('No content detected.');
 
-                currentDocumentSubject = subjectOverride || lastDetectedSubject || 'Skillforge_Document';
+                currentDocumentSubject = subjectOverride || (sourceTab === 'manual' ? document.getElementById('manualSubject').value.trim() : lastDetectedSubject) || 'Skillforge_Document';
 
-                // Collect multiple signatures
-                const uploadedSigs = [];
-                for (let i = 1; i <= 4; i++) {
-                    const sigFile = document.getElementById(`sig-file-${i}`);
-                    if (sigFile && sigFile.files[0]) {
-                        const reader = new FileReader();
-                        const sigPromise = new Promise(resolve => {
-                            reader.onload = (e) => resolve(e.target.result);
-                            reader.readAsDataURL(sigFile.files[0]);
-                        });
-                        const sigSrc = await sigPromise;
-                        const sigName = document.getElementById(`sig-name-${i}`).value;
-                        const sigTitle = document.getElementById(`sig-title-${i}`).value;
-                        uploadedSigs.push({ src: sigSrc, name: sigName, title: sigTitle, used: false });
-                    }
+                const uploaded=[];
+                for(let i=1;i<=4;i++){
+                    const file=document.getElementById('sig-file-'+i)?.files[0];
+                    if(!file)continue;
+                    const name=document.getElementById('sig-name-'+i).value.trim(),title=document.getElementById('sig-title-'+i).value.trim();
+                    if(!name)throw Error('Enter the name for signature '+i+'.');
+                    uploaded.push({slot:i,name,title,src:await signatureImage(file)});
                 }
-
-                // SMART SIGNATURE SENSING & PLACEMENT
-                const processedElements = [];
-                const faithfullyRegex = /\b(faithfully|sincerely|regards|yours truly)\b/i;
-                let sig1Placed = false;
-
-                for (let i = 0; i < finalElements.length; i++) {
-                    const el = finalElements[i];
-                    const text = el.textContent.trim();
-                    const cleanText = text.toLowerCase();
-                    let sigInjectedThisElement = false;
-
-                    // 0. ACCEPTANCE LINE INJECTION
-                    // Auto-inject a horizontal line before "ACCEPTANCE OF PROPOSAL" or similar headings
-                    if (cleanText.includes('acceptance') && (cleanText.includes('proposal') || cleanText.includes('offer')) && (isAllCapsLine(text) || cleanText.length < 50)) {
-                         const line = document.createElement('div');
-                         line.className = 'cont-line'; // Reuse existing gold line style
-                         line.style.margin = '30px 0 20px';
-                         processedElements.push(line);
-                    }
-
-                    // 1. SPECIFIC NAME MATCHING (Highest Priority)
-                    // Search for any of the 4 typed-in names in the document text
-                    for (let j = 0; j < uploadedSigs.length; j++) {
-                        const sig = uploadedSigs[j];
-                        if (!sig.used && sig.name && sig.name.length > 3) {
-                            // Match partial name (first + last) or full name, case insensitive
-                            // Split name into parts and ensure at least 2 parts match if multi-word
-                            const nameParts = sig.name.trim().split(/\s+/);
-                            const textParts = text.trim().split(/\s+/);
-                            
-                            let isMatch = false;
-                            if (nameParts.length > 1) {
-                                // For "Oluwatimilehin Joseph Alonge", match if "Oluwatimilehin" AND "Alonge" are present nearby
-                                const first = nameParts[0].toLowerCase();
-                                const last = nameParts[nameParts.length - 1].toLowerCase();
-                                if (cleanText.includes(first) && cleanText.includes(last)) isMatch = true;
-                            } else {
-                                if (cleanText.includes(sig.name.toLowerCase())) isMatch = true;
-                            }
-
-                            if (isMatch) {
-                                // Insert signature above this specific name match
-                                const sigEl = createSignatureElement(sig.src, sig.name, sig.title);
-                                processedElements.push(sigEl);
-                                sig.used = true;
-                                if (j === 0) sig1Placed = true;
-                                sigInjectedThisElement = true;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (sigInjectedThisElement) {
-                        // If we injected a signature, we usually want to skip adding the original text line 
-                        // IF the original line was just the name itself (to avoid duplication).
-                        // BUT, if the user wants the name typed out below the signature, we should keep it.
-                        // The `createSignatureElement` already adds the name in a styled way.
-                        // So, we should SKIP pushing `el` if it's just the name.
-                        // However, if the line contains other text, we might need to keep it.
-                        // For now, let's assume `createSignatureElement` replaces the typed name line.
-                        continue;
-                    }
-
-                    // 2. FALLBACK 1: Faithfully/Sincerely (Sig 1 only)
-                    // Logic: If we see "Sincerely,", we want the signature to appear AFTER this line, 
-                    // but BEFORE the next line (which is usually the name).
-                    if (!sig1Placed && uploadedSigs[0] && !uploadedSigs[0].used) {
-                        if (faithfullyRegex.test(cleanText)) {
-                            // Push the "Sincerely," line first
-                            processedElements.push(el);
-                            
-                            // Then push the signature immediately after
-                            const sigEl = createSignatureElement(uploadedSigs[0].src, uploadedSigs[0].name, uploadedSigs[0].title);
-                            processedElements.push(sigEl);
-                            
-                            uploadedSigs[0].used = true;
-                            sig1Placed = true;
-                            continue; // Move to next element
-                        }
-                    }
-
-                    // 3. FALLBACK 2: "Signature" keyword (Remaining unused sigs)
-                    if (cleanText.includes('signature') && !cleanText.includes('authorized signature')) {
-                        // Look for next unused signature starting from index 1 (Sig 2)
-                        let nextSig = null;
-                        for (let j = 1; j < uploadedSigs.length; j++) {
-                            if (!uploadedSigs[j].used) {
-                                nextSig = uploadedSigs[j];
-                                break;
-                            }
-                        }
-                        
-                        if (nextSig) {
-                            const sigEl = createSignatureElement(nextSig.src, nextSig.name, nextSig.title);
-                            processedElements.push(sigEl);
-                            nextSig.used = true;
-                            continue; 
-                        }
-                    }
-
-                    processedElements.push(el);
-                }
-
-                // Fallback: If Sig 1 wasn't placed by sensing, add all unused signatures at the end
-                const unusedSigs = uploadedSigs.filter(s => !s.used);
-                if (unusedSigs.length > 0) {
-                    const sigRow = document.createElement('div');
-                    sigRow.className = 'signatures-row';
-                    unusedSigs.forEach(sig => {
-                        sigRow.appendChild(createSignatureElement(sig.src, sig.name, sig.title));
-                    });
-                    processedElements.push(sigRow);
-                }
-
+                const lines=finalElements.map(el=>el.textContent.trim()),choices=[],occupied=new Set();
+                hideLoading();
+                for(const sig of uploaded){const c=await chooseSignature(lines,sig,occupied);if(c){choices.push(c);if(c.position==='slot')occupied.add(c.index);}}
+                const processedElements=plan(lines,choices).map(item=>item.sig?createSignatureElement(item.sig.src,item.sig.name,item.sig.title):finalElements[item.index]);
+                const approved=processedElements.map(el=>el.cloneNode(true));
                 showLoading('Arranging Layout...');
                 await paginateContent(processedElements);
+                approvedPreview=approved;
                 
                 document.title = currentDocumentSubject;
                 hideLoading();
-                toggleMenu(); // Close menu on success
+                menuPanel.classList.add('hidden'); // Close menu on success
                 
             } catch (err) {
                 console.error('Process Error:', err);
@@ -2711,37 +2671,14 @@
         }
 
         async function exportDocx() {
+            if(!approvedPreview){alert('Process & Preview the letter first.');return;}
             showLoading('Generating Word Document...');
             try {
                 const ref = (document.getElementById('ref-number')?.textContent || '').trim();
                 const date = (document.getElementById('issue-date')?.textContent || '').trim();
-                const logoUrl = 'https://i.postimg.cc/V679trv5/27f290a1_8b1f_4bbd_bacc_5b114d75533f_Edited.png';
+                const logoUrl = './assets/brand-logo.jpg';
                 
-                // Collect content
-                const page1Container = document.querySelector('#page-1 .content-zone');
-                const subjectText = currentDocumentSubject || 'Subject';
-                
-                const allParas = Array.from(document.querySelectorAll('.content-zone p, .content-zone-mini p'))
-                    .filter(p => p.textContent.trim() !== subjectText)
-                    .map(p => p.textContent.trim())
-                    .filter(t => t);
-
-                const logoBuf = await fetchImageBuffer(logoUrl);
-                
-                // Fetch multiple signatures
-                const signatures = [];
-                for (let i = 1; i <= 4; i++) {
-                    const sigFile = document.getElementById(`sig-file-${i}`);
-                    if (sigFile && sigFile.files[0]) {
-                        const sigArrayBuffer = await sigFile.files[0].arrayBuffer();
-                        signatures.push({
-                            data: sigArrayBuffer,
-                            name: document.getElementById(`sig-name-${i}`).value,
-                            title: document.getElementById(`sig-title-${i}`).value
-                        });
-                    }
-                }
-
+                const logoBuf=await fetchImageBuffer(logoUrl);
                 const headerChildren = [];
                 if (logoBuf) {
                     headerChildren.push(new docx.Paragraph({ 
@@ -2758,158 +2695,26 @@
                     alignment: docx.AlignmentType.CENTER
                 }));
 
-                // SMART SIGNATURE SENSING & PLACEMENT FOR DOCX
-                const finalDocElements = [
-                    new docx.Paragraph({ children: [new docx.TextRun({ text: `Ref: ${ref}`, bold: true, size: 24 })] }),
-                    new docx.Paragraph({ children: [new docx.TextRun({ text: `Date: ${date}`, bold: true, size: 24 })], spacing: { after: 400 } }),
-                    new docx.Paragraph({ 
-                        children: [new docx.TextRun({ text: subjectText.toUpperCase(), bold: true, underline: {}, size: 28 })],
-                        spacing: { after: 300 }
-                    })
+                const finalDocElements=[
+                    new docx.Paragraph({children:[new docx.TextRun({text:'Ref: '+ref,bold:true,size:24})]}),
+                    new docx.Paragraph({children:[new docx.TextRun({text:'Date: '+date,bold:true,size:24})],spacing:{after:400}})
                 ];
-
-                const faithfullyRegex = /\b(faithfully|sincerely|regards|yours truly)\b/i;
-                let sig1Placed = false;
-
-                for (let i = 0; i < allParas.length; i++) {
-                    const text = allParas[i];
-                    const cleanText = text.toLowerCase();
-                    let sigInjectedThisElement = false;
-
-                    // 1. SPECIFIC NAME MATCHING (Highest Priority)
-                    for (let j = 0; j < signatures.length; j++) {
-                        const sig = signatures[j];
-                        if (!sig.used && sig.name && sig.name.length > 3) {
-                            const nameParts = sig.name.trim().split(/\s+/);
-                            let isMatch = false;
-                            
-                            if (nameParts.length > 1) {
-                                const first = nameParts[0].toLowerCase();
-                                const last = nameParts[nameParts.length - 1].toLowerCase();
-                                if (cleanText.includes(first) && cleanText.includes(last)) isMatch = true;
-                            } else {
-                                if (cleanText.includes(sig.name.toLowerCase())) isMatch = true;
-                            }
-
-                            if (isMatch) {
-                                finalDocElements.push(new docx.Paragraph({ 
-                                    children: [new docx.ImageRun({ data: sig.data, transformation: { width: 120, height: 60 } })],
-                                    spacing: { before: 200 }
-                                }));
-                                finalDocElements.push(new docx.Paragraph({ 
-                                    children: [new docx.TextRun({ text: sig.name || 'Authorized Signature', bold: true, size: 20 })]
-                                }));
-                                if (sig.title) {
-                                    finalDocElements.push(new docx.Paragraph({ 
-                                        children: [new docx.TextRun({ text: sig.title, italic: true, size: 18 })]
-                                    }));
-                                }
-                                sig.used = true;
-                                if (j === 0) sig1Placed = true;
-                                sigInjectedThisElement = true;
-                                break;
-                            }
-                        }
+                for(const el of approvedPreview){
+                    if(el.classList.contains('signature-wrap')){
+                        const img=el.querySelector('img');
+                        if(img){const data=await (await fetch(img.src)).arrayBuffer();finalDocElements.push(new docx.Paragraph({children:[new docx.ImageRun({data,transformation:{width:120,height:60}})]}));}
+                        else finalDocElements.push(new docx.Paragraph('____________________________'));
+                        finalDocElements.push(new docx.Paragraph({children:[new docx.TextRun({text:el.dataset.signer,bold:true,size:20})]}));
+                        if(el.dataset.role)finalDocElements.push(new docx.Paragraph(el.dataset.role));
+                    }else if(el.tagName==='TABLE'){
+                        const rows=Array.from(el.querySelectorAll('tr')).map(row=>new docx.TableRow({children:Array.from(row.cells).map(cell=>new docx.TableCell({children:[new docx.Paragraph(cell.textContent.trim())]}))}));
+                        if(rows.length)finalDocElements.push(new docx.Table({rows,width:{size:100,type:docx.WidthType.PERCENTAGE}}));
+                    }else{
+                        const text=el.textContent.trim();
+                        if(text)finalDocElements.push(new docx.Paragraph({children:[new docx.TextRun({text,bold:el.classList.contains('underline')||/^H[1-4]$/.test(el.tagName),size:24})],spacing:{after:200}}));
+                        for(const img of el.querySelectorAll('img')){const data=await fetchImageBuffer(img.src);if(!data)throw Error('Cannot export an imported image. Try PDF.');finalDocElements.push(new docx.Paragraph({children:[new docx.ImageRun({data,transformation:{width:320,height:200}})]}));}
                     }
-
-                    if (sigInjectedThisElement) {
-                        continue;
-                    }
-
-                    // 2. FALLBACK 1: Faithfully/Sincerely (Sig 1 only)
-                    if (!sig1Placed && signatures[0] && !signatures[0].used) {
-                        if (faithfullyRegex.test(cleanText)) {
-                            finalDocElements.push(new docx.Paragraph({ 
-                                children: [new docx.TextRun({ text: text, size: 24 })],
-                                spacing: { after: 200 },
-                                alignment: docx.AlignmentType.JUSTIFY
-                            }));
-
-                            finalDocElements.push(new docx.Paragraph({ 
-                                children: [new docx.ImageRun({ data: signatures[0].data, transformation: { width: 120, height: 60 } })],
-                                spacing: { before: 200 }
-                            }));
-                            finalDocElements.push(new docx.Paragraph({ 
-                                children: [new docx.TextRun({ text: signatures[0].name || 'Authorized Signature', bold: true, size: 20 })]
-                            }));
-                            if (signatures[0].title) {
-                                finalDocElements.push(new docx.Paragraph({ 
-                                    children: [new docx.TextRun({ text: signatures[0].title, italic: true, size: 18 })]
-                                }));
-                            }
-                            signatures[0].used = true;
-                            sig1Placed = true;
-                            continue;
-                        }
-                    }
-
-                    // 3. FALLBACK 2: "Signature" keyword (Remaining unused sigs)
-                    if (cleanText.includes('signature') && !cleanText.includes('authorized signature')) {
-                        let nextSig = null;
-                        for (let j = 1; j < signatures.length; j++) {
-                            if (!signatures[j].used) {
-                                nextSig = signatures[j];
-                                break;
-                            }
-                        }
-                        
-                        if (nextSig) {
-                            finalDocElements.push(new docx.Paragraph({ 
-                                children: [new docx.ImageRun({ data: nextSig.data, transformation: { width: 120, height: 60 } })],
-                                spacing: { before: 200 }
-                            }));
-                            finalDocElements.push(new docx.Paragraph({ 
-                                children: [new docx.TextRun({ text: nextSig.name || 'Authorized Signature', bold: true, size: 20 })]
-                            }));
-                            if (nextSig.title) {
-                                finalDocElements.push(new docx.Paragraph({ 
-                                    children: [new docx.TextRun({ text: nextSig.title, italic: true, size: 18 })]
-                                }));
-                            }
-                            nextSig.used = true;
-                            continue; 
-                        }
-                    }
-
-                    finalDocElements.push(new docx.Paragraph({ 
-                        children: [new docx.TextRun({ text: text, size: 24 })],
-                        spacing: { after: 200 },
-                        alignment: docx.AlignmentType.JUSTIFY
-                    }));
                 }
-
-                // Fallback: If any sigs are STILL unused, add them at the end
-                const unusedSigs = signatures.filter(s => !s.used);
-                if (unusedSigs.length > 0) {
-                    const sigRows = [];
-                    for (let i = 0; i < unusedSigs.length; i += 2) {
-                        const sigPair = unusedSigs.slice(i, i + 2);
-                        const cells = sigPair.map(sig => new docx.TableCell({
-                            children: [
-                                new docx.Paragraph({ 
-                                    children: [new docx.ImageRun({ data: sig.data, transformation: { width: 120, height: 60 } })],
-                                    spacing: { before: 200 }
-                                }),
-                                new docx.Paragraph({ 
-                                    children: [new docx.TextRun({ text: sig.name || 'Authorized Signature', bold: true, size: 20 })]
-                                }),
-                                sig.title ? new docx.Paragraph({ 
-                                    children: [new docx.TextRun({ text: sig.title, italic: true, size: 18 })]
-                                }) : null
-                            ].filter(x => x),
-                            borders: { top: { style: 'none' }, bottom: { style: 'none' }, left: { style: 'none' }, right: { style: 'none' } },
-                            width: { size: 4500, type: docx.WidthType.DXA }
-                        }));
-                        sigRows.push(new docx.TableRow({ children: cells }));
-                    }
-                    
-                    finalDocElements.push(new docx.Table({
-                        rows: sigRows,
-                        width: { size: 100, type: docx.WidthType.PERCENTAGE },
-                        borders: { top: { style: 'none' }, bottom: { style: 'none' }, left: { style: 'none' }, right: { style: 'none' } }
-                    }));
-                }
-
                 const doc = new docx.Document({
                     sections: [{
                         properties: { page: { margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } } },
@@ -2949,9 +2754,10 @@
             }
         }
 
-        processBtn.addEventListener('click', processAndPrint);
+        processBtn.addEventListener('click',async()=>{if(processBtn.disabled)return;processBtn.disabled=true;try{await processAndPrint();}finally{processBtn.disabled=false;}});
 
         function printPDF() {
+            if(!approvedPreview){alert('Process & Preview the letter first.');return;}
             const element = document.querySelector('.pages-wrapper');
             const safeName = currentDocumentSubject.replace(/[^a-z0-9]/gi, '_').toLowerCase();
             
