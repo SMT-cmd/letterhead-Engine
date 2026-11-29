@@ -1,6 +1,6 @@
 import React,{useState,useRef,useMemo,useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
-import {extractFields,makeBlocks,positionOptions,normalizeImportedText,canVisitStage} from './logic.js';
+import {extractFields,makeBlocks,positionOptions,normalizeImportedText,canVisitStage,prepareImport} from './logic.js';
 import {readDocument,readSignature} from './import.js';
 import {downloadWord} from './export.js';
 import './style.css';
@@ -9,24 +9,24 @@ const example='Proposed resolution for consideration and adoption by the Board o
 const steps=[['import','Upload'],['edit','Edit'],['sign','Sign'],['export','Export']];
 function StepIcon({id}){const shapes={import:<><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></>,edit:<><path d="m14 5 5 5M4 20l4-1 13-13-4-4L4 15z"/></>,sign:<><path d="m12 19 7-7 2 2-7 7h-2z"/><path d="M3 15c2-6 4-8 5-5s-3 8-1 8c1 0 3-3 5-3"/></>,export:<><path d="M12 3v13m-5-5 5 5 5-5"/><path d="M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></>};return <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{shapes[id]}</svg>;}
 function App(){
- const [body,setBody]=useState(''),[meta,setMeta]=useState({subject:'',date:'',reference:''}),[signatures,setSignatures]=useState([]),[candidate,setCandidate]=useState(null),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[filename,setFilename]=useState(''),[reviewed,setReviewed]=useState(false),[stage,setStage]=useState('import');
+ const [body,setBody]=useState(''),[meta,setMeta]=useState({subject:'',date:'',reference:''}),[signatures,setSignatures]=useState([]),[candidate,setCandidate]=useState(null),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[filename,setFilename]=useState(''),[reviewed,setReviewed]=useState(false),[stage,setStage]=useState('import'),[importReview,setImportReview]=useState(null);
  const importRef=useRef(),signatureRef=useRef(),requestedSlot=useRef(null),dialogRef=useRef(null);
  const blocks=useMemo(()=>makeBlocks(body,signatures),[body,signatures]);
  const opts=useMemo(()=>candidate?positionOptions(body,candidate.name).filter(o=>!o.value.startsWith('slot:')||!signatures.some(s=>s.position===o.value)):[],[body,candidate,signatures]);
  useEffect(()=>{if(candidate&&dialogRef.current&&!dialogRef.current.open)dialogRef.current.showModal();},[candidate]);
  function changeBody(value){setBody(value);setSignatures([]);setCandidate(null);setReviewed(false);}
  function changeMeta(key,value){setMeta(m=>({...m,[key]:value}));setSignatures([]);setCandidate(null);setReviewed(false);}
- async function load(file){if(!file||busy)return;if(body.trim()&&!window.confirm('Replace the current letter and its signature placements?'))return;setBusy(true);setNotice('Reading '+file.name);try{const text=await readDocument(file,setNotice);if(!text.trim())throw Error('No text detected. Try a clearer scan.');const normalized=normalizeImportedText(text);changeBody(normalized);setMeta(extractFields(normalized));setFilename(file.name);setStage('edit');setNotice('Document imported. Check the text before continuing.');}catch(e){setNotice(e.message);}finally{setBusy(false);if(importRef.current)importRef.current.value='';}}
+ async function load(file){if(!file||busy)return;if(body.trim()&&!window.confirm('Replace the current letter and its signature placements?'))return;setBusy(true);setNotice('Reading '+file.name);try{const text=await readDocument(file,setNotice);if(!text.trim())throw Error('No text detected. Try a clearer scan.');const prepared=prepareImport(text);changeBody(prepared.body);setMeta(prepared.meta);setImportReview(prepared.removed.length?prepared:null);setFilename(file.name);setStage('edit');setNotice('Document imported. Check the text before continuing.');}catch(e){setNotice(e.message);}finally{setBusy(false);if(importRef.current)importRef.current.value='';}}
  async function addImage(file){const slot=requestedSlot.current;requestedSlot.current=null;if(!file)return;setNotice('');try{const src=await readSignature(file);setCandidate({id:crypto.randomUUID(),src,name:slot?.name||'',role:slot?.role||'Director',position:slot?.position||'',authorized:false});}catch(e){setNotice(e.message);}finally{if(signatureRef.current)signatureRef.current.value='';}}
  function apply(){if(!candidate?.authorized||!candidate.name.trim()||!opts.some(o=>o.value===candidate.position))return;setSignatures(s=>[...s,{...candidate,name:candidate.name.trim()}]);setCandidate(null);setReviewed(false);setStage('sign');setNotice('Signature added. Add another or continue to preview.');}
- function clear(){if(!window.confirm('Clear the current document and all signature images?'))return;changeBody('');setMeta({subject:'',date:'',reference:''});setFilename('');setNotice('');setStage('import');}
+ function clear(){if(!window.confirm('Clear the current document and all signature images?'))return;setImportReview(null);changeBody('');setMeta({subject:'',date:'',reference:''});setFilename('');setNotice('');setStage('import');}
  async function word(){setBusy(true);try{await downloadWord(meta,blocks,logo);}catch(e){setNotice('Word export failed: '+e.message);}finally{setBusy(false);}}
  const canExport=Boolean(body.trim()&&reviewed&&!busy);
  const hasBody=Boolean(body.trim());
  const slots=blocks.filter(b=>b.kind==='signature'&&b.position?.startsWith('slot:'));
  function go(next){if(busy||!canVisitStage(next,body))return;setStage(next);setNotice('');window.scrollTo({top:0,behavior:'instant'});}
  function chooseSignature(slot=null){requestedSlot.current=slot;signatureRef.current?.click();}
- function loadExample(){if(body.trim()&&!window.confirm('Replace this letter?'))return;changeBody(example);setMeta({subject:'Proposed board resolution for opening a corporate bank account',reference:'',date:''});setFilename('');go('edit');}
+ function loadExample(){if(body.trim()&&!window.confirm('Replace this letter?'))return;setImportReview(null);changeBody(example);setMeta({subject:'Proposed board resolution for opening a corporate bank account',reference:'',date:''});setFilename('');go('edit');}
  return <>
  <header className="topbar"><div className="identity"><img src={logo} alt="Skillforge logo"/><div><strong>Document Studio</strong><span>Skillforge Digital</span></div></div><button className="secondary" onClick={clear} disabled={busy}>New</button></header>
  <main className="workspace">
@@ -42,6 +42,7 @@ function App(){
  <button className="link" disabled={busy} onClick={loadExample}>Use board resolution example</button>
  <p className="hint">Your files are processed in your browser. Scans may need correction.</p></>}
  {stage==='edit'&&<><h1>Edit your letter</h1><p className="lead">Check the text and make any corrections.</p>
+ {importReview&&<details className="import-review"><summary>Import cleanup · {importReview.removed.length} lines separated</summary><p className="hint">Recognized branding is replaced by your letterhead. Review the original lines below.</p><ul>{importReview.removed.map((r,i)=><li key={i}><strong>{r.reason}</strong><span>{r.text}</span></li>)}</ul><button className="secondary wide" onClick={()=>{if(!window.confirm("Restore the original extracted text? This replaces your edits and clears placed signatures."))return;changeBody(importReview.original);setMeta({subject:"",date:"",reference:""});setImportReview(null);}}>Restore original text</button></details>}
  <label>Subject<input value={meta.subject} onChange={e=>changeMeta('subject',e.target.value)} placeholder="Letter subject"/></label>
  <div className="two"><label>Reference<input value={meta.reference} onChange={e=>changeMeta('reference',e.target.value)} placeholder="Optional"/></label><label>Date<input value={meta.date} onChange={e=>changeMeta('date',e.target.value)} placeholder="Issue date"/></label></div>
  <label>Letter<textarea value={body} onChange={e=>changeBody(e.target.value)} rows={12} placeholder="Paste or type your letter."/></label>

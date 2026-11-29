@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {parseSlot,extractFields,makeBlocks,positionOptions,normalizeImportedText,canVisitStage} from './logic.js';
+import {parseSlot,extractFields,makeBlocks,positionOptions,normalizeImportedText,canVisitStage,prepareImport} from './logic.js';
 const text='Subject: Example\nReference: TEST-1\nDate: 1 January 2026\nThe director Jane Doe is authorized.\n[SIGNATURE: Jane Doe | Director]\n[SIGNATURE: Other Person | Director]';
 const sign={id:'1',name:'Jane Doe',role:'Director',src:'data:image/png;base64,test',position:'slot:4'};
 assert.equal(parseSlot('Normal sentence'),null);
@@ -26,3 +26,20 @@ assert.equal(canVisitStage('sign','letter'),true);
 assert.equal(canVisitStage('export','letter'),true);
 assert.equal(canVisitStage('unknown','letter'),false);
 console.log('20 document model and navigation assertions passed');
+
+const resolution="SKILLFORGE DIGITAL AND COMPANY LTD\nRC: 9284189 | Private Company Limited by Shares\nRegistered office: 18, Fiyinfoluwa Crescent, Mowe, Ogun State, Nigeria\n\nWRITTEN BOARD RESOLUTION FOR OPENING A CORPORATE\nBANK ACCOUNT\nTo: Business Banking Department, Moniepoint Microfinance Bank Limited\nEffective date: Date of final approval.\nThe directors of SKILLFORGE DIGITAL AND COMPANY LTD resolve as follows.\n[SIGNATURE: Jane Example | Director]\n29 November 2026\nDate of certification: __________________________";
+const prepared=prepareImport(resolution);
+assert.equal(prepared.removed.length,5);
+assert.equal(prepared.meta.subject,'WRITTEN BOARD RESOLUTION FOR OPENING A CORPORATE BANK ACCOUNT');
+assert.ok(prepared.body.startsWith('To: Business Banking'));
+assert.ok(prepared.body.includes('The directors of SKILLFORGE DIGITAL AND COMPANY LTD'));
+assert.ok(prepared.body.includes('29 November 2026\nDate of certification:'));
+assert.ok(prepared.body.includes('Effective date: Date of final approval.'));
+assert.ok(prepared.body.includes('[SIGNATURE: Jane Example | Director]'));
+assert.equal(prepared.original,resolution);
+assert.equal(prepareImport('SKILLFORGE DIGITAL AND COMPANY LTD\nRC: 1234567\nA letter').removed.length,0);
+assert.equal(prepareImport('A letter\nSKILLFORGE DIGITAL AND COMPANY LTD\nRC: 9284189').removed.length,0);
+assert.equal(prepareImport('Subject: Example\nReference: X\nDate: Today\nBody').body,'Body');
+assert.equal(prepareImport('Subject: Example\nReference: X\nDate: Today\nBody').meta.reference,'X');
+assert.equal(prepareImport('Body\n18, Fiyinfoluwa Crescent, Mowe, Ogun State, Nigeria\ninfo@skillforgedigital.com.ng · www.skillforgedigital.com.ng').body,'Body');
+console.log('13 import cleanup assertions passed');

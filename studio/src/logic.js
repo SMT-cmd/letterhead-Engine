@@ -9,3 +9,49 @@ export function makeBlocks(text,signatures){const lines=text.split(/\r?\n/).map(
 export function positionOptions(text,name){const lines=text.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);const choices=[{value:'end',label:'End of letter'}];lines.forEach((line,i)=>{const slot=parseSlot(line);if(slot){if(slot.name.toLowerCase()===name.trim().toLowerCase())choices.unshift({value:'slot:'+i,label:'Detected signing line: '+slot.name+' — '+slot.role});return;}const suggested=/^(yours faithfully|yours sincerely|sincerely|regards|yours truly)[,.\s]*$/i.test(line)||line.toLowerCase()===name.trim().toLowerCase();choices.push({value:'before:'+i,label:(suggested?'Suggested · ':'')+'Before '+line.slice(0,90)},{value:'after:'+i,label:(suggested?'Suggested · ':'')+'After '+line.slice(0,90)});});return choices;}
 
 export function canVisitStage(stage,body){return ['import','edit'].includes(stage)||(['sign','export'].includes(stage)&&Boolean(body.trim()));}
+
+
+export function prepareImport(text){
+ const original=String(text).replace(/\[SIGNATURE:[^\]]+\]/gi,m=>m.replace(/\s+/g,' '));
+ const lines=original.split(/\r?\n/);const keep=lines.map(()=>true);const removed=[];const meta={subject:'',date:'',reference:''};
+ const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ').replace(/[.]/g,'').replace(/&/g,'and');
+ const brand=s=>/^skillforge digital(?: and company (?:ltd|limited))?$/.test(norm(s));
+ const companyPart=s=>/^and company (?:ltd|limited)$/.test(norm(s));
+ const registration=s=>/^rc\s*:\s*9284189(?:\s*\|\s*private company limited by shares)?$/.test(norm(s));
+ const address=s=>/^(?:registered office:\s*)?18,\s*fiyinfoluwa crescent,\s*mowe,\s*ogun state,\s*nigeria$/.test(norm(s));
+ const contact=s=>/^info@skillforgedigitalcomng\s*[·|]\s*(?:www\.)?skillforgedigitalcomng$/.test(norm(s));
+ const nonblank=lines.map((s,i)=>({s,i})).filter(v=>v.s.trim());
+ const remove=(i,reason)=>{if(keep[i]){keep[i]=false;removed.push({text:lines[i].trim(),reason});}};
+ // Strip only a confirmed, matching company header at the start, never body references.
+ if(nonblank.length&&brand(nonblank[0].s)){
+  let n=1;
+  if(companyPart(nonblank[n]?.s||''))n++;
+  const confirmed=registration(nonblank[n]?.s||'');
+  if(confirmed){n++;if(address(nonblank[n]?.s||''))n++;nonblank.slice(0,n).forEach(v=>remove(v.i,'Existing Skillforge header'));}
+ }
+ // Only remove a known footer as a pair at the very end; never remove an address in body.
+ const tail=nonblank.slice(-2);
+ if(tail.length===2&&address(tail[0].s)&&contact(tail[1].s)){tail.forEach(v=>remove(v.i,'Existing Skillforge footer'));}
+ // Extract explicit document metadata only in the opening region. Never infer or remove
+ // effective dates, certification dates, or dates embedded in legal paragraphs.
+ const head=nonblank.filter(v=>keep[v.i]);
+ let cursor=0;
+ for(;cursor<Math.min(head.length,4);cursor++){
+  const v=head[cursor],m=/^(subject|reference(?: number)?|ref|date(?: of issue)?|issue date)\s*:\s*(.+)$/i.exec(v.s.trim());
+  if(!m)break;
+  const key=/^subject/i.test(m[1])?'subject':/^ref/i.test(m[1])?'reference':'date';
+  if(meta[key])break;
+  meta[key]=m[2].trim();remove(v.i,'Moved to '+key+' field');
+ }
+ // Recognize this document family only when heading is unambiguous, preserving content verbatim.
+ if(!meta.subject){
+  const first=head[cursor],second=head[cursor+1];
+  if(first&&/^written board resolution for opening a corporate(?: bank account)?$/i.test(first.s.trim())){
+   if(/bank account$/i.test(first.s.trim())){meta.subject=first.s.trim();remove(first.i,'Moved to subject field');}
+   else if(second&&/^bank account$/i.test(second.s.trim())){meta.subject=first.s.trim()+' '+second.s.trim();remove(first.i,'Moved to subject field');remove(second.i,'Moved to subject field');}
+  }
+ }
+ const body=lines.filter((_,i)=>keep[i]).join('\n').trim();
+ // If everything was recognized, don't leave the user with an empty document.
+ return body?{body,meta,removed,original}:{body:original,meta:{subject:'',date:'',reference:''},removed:[],original};
+}
